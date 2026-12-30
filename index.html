@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift Direct Promotion - RDC</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#e8f4ff;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:#fff;overflow:hidden}
+.header{
+position:relative;overflow:hidden;padding:23px 15px;text-align:center;color:white;
+background:linear-gradient(148deg,transparent 0 39%,#f7d116 39% 43%,#ce1021 43% 53%,#f7d116 53% 57%,transparent 57%),linear-gradient(120deg,#007fff,#007fff)
+}
+.header:after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 4s infinite}
+.header h1{position:relative;z-index:1;margin:0;font-size:25px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 5px rgba(0,0,0,.4);animation:glow 2s ease-in-out infinite alternate}
+.header small{position:relative;z-index:1;display:block;margin-top:7px;font-weight:bold;letter-spacing:1px}
+@keyframes glow{from{transform:scale(1);text-shadow:0 0 5px #fff}to{transform:scale(1.04);text-shadow:0 0 15px #fff,0 0 25px #f7d116}}
+@keyframes shine{0%{left:-100%}60%,100%{left:150%}}
+.page{display:none;padding:25px;text-align:center}
+.page.active{display:block}
+input,select{width:100%;padding:14px;margin:10px 0;border:1px solid #90caf9;border-radius:10px;font-size:16px;background:#fff}
+.btn{width:100%;padding:15px;background:linear-gradient(120deg,#007fff,#0057b8);color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin-top:15px;box-shadow:0 4px 10px rgba(0,80,160,.18);cursor:pointer}
+.btn:active,.backBtn:active{transform:scale(.98)}
+.backBtn{width:100%;padding:13px;background:#eee;color:#333;border:1px solid #ccc;border-radius:10px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+.prize{font-size:27px;color:#0066cc;font-weight:bold;margin:20px 0;line-height:1.5}
+label{text-align:left;display:block;font-weight:bold;margin-top:10px;color:#174a70}
+#p1,#p2{background:linear-gradient(180deg,#f1f8ff,#fff)}
+#p1 h2,#p2 h2{color:#0057a8}
+#p1 h3{color:#007fff}
+#p2 .form-intro{color:#607d8b;font-size:14px}
+#p2 .form-card{background:#fff;padding:18px;border-radius:16px;border:1px solid #bbdefb;box-shadow:0 5px 18px rgba(0,80,160,.10)}
+#p2 input:focus,#p2 select:focus{outline:none;border-color:#007fff;box-shadow:0 0 0 2px rgba(0,127,255,.12)}
+#p3,#p4,#p5{background:#f5faff}
+#p3 h2,#p4 h2,#p5 h2{color:#0066cc}
+.lock-area{margin-top:28px;padding:12px}
+.lockBtn{border:0;background:transparent;font-size:23px;padding:8px 15px;cursor:pointer;opacity:.65}
+.lockBtn:active{transform:scale(.9)}
+.lockHint{font-size:10px;color:#9e9e9e;margin:0}
+.note{background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:12px;font-size:13px;color:#5d4b00;text-align:left}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="header">
+<h1>GIFT DIRECT</h1>
+<small>🇨🇩 PROMOTION &nbsp; • &nbsp; RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</small>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h2>Bienvenue chez Gift Direct Promotion</h2>
+
+<p>Bienvenue chez Gift Direct Promotion, une initiative privée visant à soutenir les personnes en difficulté financière en République démocratique du Congo.</p>
+
+<p>Les personnes ayant besoin d'aide peuvent soumettre une demande pour examen. Les demandes sont étudiées selon les critères d'éligibilité et la disponibilité des fonds.</p>
+
+<h3>Conditions de candidature</h3>
+<p style="text-align:left">
+• Le candidat doit résider en République démocratique du Congo.<br><br>
+• Les informations fournies doivent être exactes.<br><br>
+• Une seule demande par personne est autorisée.<br><br>
+• La soumission d'une demande ne garantit pas l'obtention d'une aide financière.
+</p>
+
+<div class="note">
+Aucun frais ne doit être payé pour soumettre une demande. Ne partagez jamais votre code PIN, votre mot de passe ou votre code OTP.
+</div>
+
+<button class="btn" onclick="show(2)">Suivant</button>
+
+<div class="lock-area">
+<button class="lockBtn" onclick="unlockAdmin()" aria-label="Accès administrateur">🔒</button>
+<p class="lockHint"></p>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h2>📝 Formulaire de demande</h2>
+<p class="form-intro">Veuillez fournir des informations exactes.</p>
+
+<div class="form-card">
+
+<label>Nom complet</label>
+<input id="name" placeholder="Entrez votre nom complet">
+
+<label>Profession</label>
+<select id="occupation">
+<option value="">Sélectionnez votre profession</option>
+<option value="Agriculture">Agriculture</option>
+<option value="Commerce">Commerce</option>
+<option value="Fonctionnaire">Fonctionnaire</option>
+<option value="Employé du secteur privé">Employé du secteur privé</option>
+<option value="Sans emploi">Sans emploi</option>
+<option value="Autre">Autre</option>
+</select>
+
+<label>Revenu mensuel</label>
+<select id="monthlyIncome">
+<option value="">Sélectionnez votre tranche de revenu</option>
+</select>
+
+<label>Numéro WhatsApp</label>
+<input id="whatsapp" type="tel" placeholder="Exemple : +243XXXXXXXXX">
+
+<label>Numéro mobile pour recevoir une éventuelle aide</label>
+<input id="mobile" type="tel" placeholder="Exemple : +243XXXXXXXXX">
+
+<p style="font-size:12px;text-align:left;color:#666">
+En soumettant ce formulaire, vous confirmez que les informations fournies sont exactes et peuvent être utilisées pour examiner votre demande.
+</p>
+
+<button class="btn" onclick="registerUser()">Continuer</button>
+<button class="backBtn" onclick="show(1)">← Retour</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h2>🎉 Demande reçue !</h2>
+
+<p>Votre demande a été soumise avec succès.</p>
+<p>Fourchette indicative de l'aide éventuelle :</p>
+
+<div class="prize" id="prizeText">Chargement...</div>
+
+<p>Ces montants sont uniquement indicatifs. Ils ne constituent pas une approbation ni une promesse de paiement. Toute aide éventuelle dépend de l'examen de votre demande et de la disponibilité des fonds.</p>
+
+<button class="btn" onclick="show(4)">Continuer</button>
+<button class="backBtn" onclick="show(2)">← Retour au formulaire</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h2>Code de référence de la demande</h2>
+
+<p>Pour recevoir votre cadeau, assurez-vous de payer les frais d'inscription comme indiqué par l'administrateur lors de leur réception directement sur votre compte mobile money.</p>
+
+<div class="prize" id="claimCode"></div>
+
+<button class="btn" onclick="claimOnWhatsApp()">Nous contacter sur WhatsApp</button>
+<button class="btn" onclick="show(5)">Suivant</button>
+<button class="backBtn" onclick="show(3)">← Retour</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<h2>🎉 Merci !</h2>
+
+<p>Ce montant est une victoire confirmée. Veuillez attendre une communication officielle concernant son examen.</p>
+
+<button class="btn" onclick="claimOnWhatsApp()">Nous écrire sur WhatsApp</button>
+<button class="backBtn" onclick="show(4)">← Retour</button>
+</div>
+
+<!-- PAGE 6 ADMIN -->
+<div class="page" id="p6">
+<h2>Panneau d'administration</h2>
+
+<div id="loginBox">
+<input id="adminPass" type="password" placeholder="Mot de passe administrateur">
+<button class="btn" onclick="login()">Se connecter</button>
+</div>
+
+<div id="settingsBox" style="display:none">
+
+<label>Numéro WhatsApp de l'administrateur</label>
+<input id="setWhatsapp" type="tel" placeholder="243XXXXXXXXX">
+
+<label>Montant minimum indicatif (USD $)</label>
+<input id="setMin" type="number" min="0" step="0.01">
+
+<label>Montant maximum indicatif (USD $)</label>
+<input id="setMax" type="number" min="0" step="0.01">
+
+<label>Taux de change (FC pour 1 USD)</label>
+<input id="setRate" type="number" min="1" step="0.01">
+
+<p style="font-size:12px;color:#666;text-align:left">
+Entrez le nombre de francs congolais équivalent à un dollar américain. Vous pouvez modifier ce taux lorsque nécessaire.
+</p>
+
+<button class="btn" onclick="saveSettings()">Enregistrer les paramètres</button>
+</div>
+
+<button class="backBtn" onclick="show(1)">← Retour à l'accueil</button>
+</div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+ getFirestore,doc,getDoc,setDoc,addDoc,collection
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCTfZLvYRy2hMZy0CzwrSgDgDYWcpm_5aI",
+ authDomain: "gift-vouchers-33793.firebaseapp.com",
+ projectId: "gift-vouchers-33793",
+ storageBucket: "gift-vouchers-33793.firebasestorage.app",
+ messagingSenderId: "914718246854",
+ appId: "1:914718246854:web:b87cddc457965a3f6e94c7",
+ measurementId: "G-FQGY3K5V18"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let settings = {
+ whatsapp:"",
+ min:50,
+ max:500,
+ rate:2268.83
+};
+
+let user = {};
+let code = "";
+let lockClicks = 0;
+let lockTimer;
+
+const incomeRanges = [
+ {value:"Moins de 50 USD",min:0,max:50},
+ {value:"50 à 99 USD",min:50,max:99},
+ {value:"100 à 199 USD",min:100,max:199},
+ {value:"200 à 499 USD",min:200,max:499},
+ {value:"500 USD ou plus",min:500,max:0}
+];
+
+function formatFC(amount){
+ return "FC "+Math.round(amount).toLocaleString("fr-FR");
+}
+
+function formatUSD(amount){
+ return Number(amount).toLocaleString("fr-FR",{
+  style:"currency",
+  currency:"USD"
+ });
+}
+
+function updateIncomeOptions(){
+ const select=document.getElementById("monthlyIncome");
+ select.innerHTML='<option value="">Sélectionnez votre tranche de revenu</option>';
+
+ incomeRanges.forEach(range=>{
+  let label=range.value;
+
+  if(range.max>0){
+   label+=" (environ "+formatFC(range.max*settings.rate)+")";
+  }else{
+   label+=" ("+formatFC(range.min*settings.rate)+" ou plus)";
+  }
+
+  const option=document.createElement("option");
+  option.value=range.value;
+  option.textContent=label;
+  select.appendChild(option);
+ });
+}
+
+async function loadSettings(){
+ try{
+  const snap=await getDoc(doc(db,"settings","main"));
+
+  if(snap.exists()){
+   const saved=snap.data();
+
+   settings={
+    whatsapp:saved.whatsapp || "",
+    min:Number.isFinite(Number(saved.min))?Number(saved.min):50,
+    max:Number.isFinite(Number(saved.max))?Number(saved.max):500,
+    rate:Number.isFinite(Number(saved.rate))&&Number(saved.rate)>0
+      ?Number(saved.rate):2268.83
+   };
+  }
+  updateIncomeOptions();
+ }catch(e){
+  console.log("Erreur de chargement des paramètres :",e);
+  updateIncomeOptions();
+ }
+}
+
+await loadSettings();
+
+window.show=n=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("p"+n).classList.add("active");
+};
+
+window.unlockAdmin=()=>{
+ lockClicks++;
+ clearTimeout(lockTimer);
+
+ if(lockClicks>=5){
+  lockClicks=0;
+  window.show(6);
+  return;
+ }
+
+ lockTimer=setTimeout(()=>{lockClicks=0;},3000);
+};
+
+window.registerUser=async()=>{
+ user.name=document.getElementById("name").value.trim();
+ user.occupation=document.getElementById("occupation").value;
+ user.monthlyIncome=document.getElementById("monthlyIncome").value;
+ user.whatsapp=document.getElementById("whatsapp").value.trim();
+ user.mobile=document.getElementById("mobile").value.trim();
+
+ if(!user.name||!user.occupation||!user.monthlyIncome||
+    !user.whatsapp||!user.mobile){
+  return alert("Veuillez remplir tous les champs.");
+ }
+
+ await loadSettings();
+
+ if(!Number.isFinite(settings.min)||
+    !Number.isFinite(settings.max)||
+    !Number.isFinite(settings.rate)||
+    settings.min<0||settings.max<settings.min||settings.rate<=0){
+  return alert("Les paramètres de candidature sont indisponibles.");
+ }
+
+ code="GIFT-RDC-"+Math.random().toString(36).substring(2,8).toUpperCase();
+
+ document.getElementById("prizeText").innerHTML=
+  formatUSD(settings.min)+" – "+formatUSD(settings.max)+
+  "<br><span style='font-size:19px'>"+
+  formatFC(settings.min*settings.rate)+" – "+
+  formatFC(settings.max*settings.rate)+"</span>";
+
+ document.getElementById("claimCode").innerText=code;
+
+ try{
+  await addDoc(collection(db,"registrations"),{
+   ...user,
+   country:"République démocratique du Congo",
+   referenceCode:code,
+   createdAt:new Date()
+  });
+ }catch(e){
+  console.log(e);
+  alert("Votre demande n'a pas pu être enregistrée. Veuillez réessayer.");
+  return;
+ }
+
+ show(3);
+};
+
+window.claimOnWhatsApp=()=>{
+ if(!settings.whatsapp){
+  alert("Le numéro WhatsApp de contact n'a pas encore été configuré.");
+  return;
+ }
+
+ let msg=`Bonjour, j'ai soumis une demande auprès de Gift Direct en RDC.Je dois payer mes frais d'inscription, veuillez m'indiquer comment procéder.  Mon code de référence est ${code}. Je m'appelle ${user.name}.`;
+
+ window.open(
+  `https://wa.me/${settings.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`,
+  "_blank"
+ );
+};
+
+window.login=()=>{
+ if(document.getElementById("adminPass").value!=="admin123"){
+  return alert("Mot de passe incorrect.");
+ }
+
+ document.getElementById("loginBox").style.display="none";
+ document.getElementById("settingsBox").style.display="block";
+
+ document.getElementById("setWhatsapp").value=settings.whatsapp;
+ document.getElementById("setMin").value=settings.min;
+ document.getElementById("setMax").value=settings.max;
+ document.getElementById("setRate").value=settings.rate;
+};
+
+window.saveSettings=async()=>{
+ const newSettings={
+  whatsapp:document.getElementById("setWhatsapp").value.trim(),
+  min:Number(document.getElementById("setMin").value),
+  max:Number(document.getElementById("setMax").value),
+  rate:Number(document.getElementById("setRate").value)
+ };
+
+ if(!newSettings.whatsapp||
+    !Number.isFinite(newSettings.min)||
+    !Number.isFinite(newSettings.max)||
+    !Number.isFinite(newSettings.rate)||
+    newSettings.min<0||
+    newSettings.max<newSettings.min||
+    newSettings.rate<=0){
+  return alert("Veuillez saisir des paramètres valides.");
+ }
+
+ try{
+  await setDoc(doc(db,"settings","main"),newSettings);
+  settings=newSettings;
+  updateIncomeOptions();
+
+  alert("Paramètres enregistrés avec succès.");
+  document.getElementById("loginBox").style.display="block";
+  document.getElementById("settingsBox").style.display="none";
+  document.getElementById("adminPass").value="";
+  show(1);
+ }catch(e){
+  alert("Impossible d'enregistrer les paramètres. Veuillez réessayer.");
+  console.log(e);
+ }
+};
+</script>
+</body>
+</html>
